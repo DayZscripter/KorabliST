@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Ship Parameters</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<h1>Снаряды</h1>
+<div th:each="shell : ${shells}">
+    <h2 th:text="${shell.name}"></h2>
+    <p>Калибр: <span th:text="${shell.caliber}"></span> мм</p>
+    <p>Пробитие на 0 м: <span th:text="${shell.penetrationAt0}"></span> мм</p>
+    <!-- Добавьте другие параметры -->
+</div>
+
+<!-- Место для визуализации эллипса -->
+<canvas id="penetrationCanvas" width="600" height="400"></canvas>
+<script src="/canvas.js"></script>
+</body>
+</html>
